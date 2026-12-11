@@ -30,3 +30,11 @@ I use AI tools for the following tasks,
 - **AI Output:**
   > Sinh `utils/apiHelper.js`, bản POM đầu tiên `pages/ProfilePage.js` (dùng `getByLabel(...)` và `page.once('dialog')` kèm `waitForTimeout(300)`), và `tests/fr04-profile.spec.js` bản khởi tạo chưa bổ sung reset tài khoản mặc định, chưa kiểm tra DB persistence sau reload, và chưa có các test bảo mật `FR04-TC13`–`FR04-TC15`.
 
+### Interaction #4 — Task 4 (Bước 2 - Human Review & Fix): Sửa lỗi POM, dialog timing & bổ sung DB persistence cho FR-04
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-11T13:05:00+07:00
+- **Prompt:**
+  > Script ban đầu thất bại 12/12 trên Chromium vì `Profile.jsx` không gắn `for`/`id` vào `<label>` nên `getByLabel` không tìm thấy element. Hãy sửa `pages/ProfilePage.js` sang locator bền vững theo cấu trúc form/placeholder, bỏ `waitForTimeout(300)` để dùng `page.waitForEvent('dialog')`, đồng thời nâng cấp `tests/fr04-profile.spec.js` kiểm tra persistence sau `page.reload()` + `GET /api/users/me` và khôi phục `test@eshop.com` trong `finally`.
+- **AI Output:**
+  > Cập nhật `pages/ProfilePage.js` (scoping theo `<form>` + `div`/`placeholder`, đồng bộ `waitForEvent('dialog')`) và `tests/fr04-profile.spec.js` với kiểm chứng DB persistence và cleanup trong `finally`.
+
