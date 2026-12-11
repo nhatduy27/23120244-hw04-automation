@@ -75,7 +75,7 @@ SINH VIÊN THỰC HIỆN:
 </p>
 <p style="margin: 3px 0; color: #1f2328;">Họ và tên: <strong>Nguyễn Nhật Duy</strong></p>
 <p style="margin: 3px 0; color: #1f2328;">Mã số sinh viên: <strong>23120244</strong></p>
-<p style="margin: 3px 0; color: #1f2328;">Phạm vi hiện tại: <strong>Task 1 – Task 5 (FR-04, FR-10)</strong></p>
+<p style="margin: 3px 0; color: #1f2328;">Phạm vi hiện tại: <strong>Task 1 – Task 6 (FR-04, FR-10, Agent Skill)</strong></p>
 <p style="margin: 3px 0; color: #1f2328;">GitHub Repo: <a href="https://github.com/nhatduy27/23120244-hw04-automation" style="color: #0969da; font-weight: 600;">23120244-hw04-automation</a></p>
 </td>
 </tr>

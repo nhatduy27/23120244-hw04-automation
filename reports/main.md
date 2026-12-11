@@ -4,4 +4,5 @@
 <!-- include: sections/02-test-design-va-data.md -->
 <!-- include: sections/03-automation-fr04.md -->
 <!-- include: sections/04-automation-fr10.md -->
-<!-- include: sections/05-tong-hop-va-audit.md -->
+<!-- include: sections/05-agent-skill.md -->
+<!-- include: sections/06-tong-hop-va-audit.md -->

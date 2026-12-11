@@ -16,9 +16,12 @@
   - [4.1. Tiến trình AI từng bước & Lịch sử Commit](#4-1-tien-trinh-ai-tung-buoc-lich-su-commit)
   - [4.2. Phân tích lỗi AI sinh ra & Cách khắc phục (Gap Analysis)](#4-2-phan-tich-loi-ai-sinh-ra-cach-khac-phuc-gap-analysis)
   - [4.3. Kết quả chạy 3 trình duyệt & Lỗi thật của SUT (`FR-10`)](#4-3-ket-qua-chay-3-trinh-duyet-loi-that-cua-sut-fr-10)
-- [**5. TỔNG HỢP KẾT QUẢ CHẠY SUITE, GIT LOG & PHỤ LỤC**](#5-tong-hop-ket-qua-chay-suite-git-log-phu-luc)
-  - [5.1. Tổng hợp thực thi đa trình duyệt (Unified Run)](#5-1-tong-hop-thuc-thi-da-trinh-duyet-unified-run)
-  - [5.2. Lịch sử Git Commits (Tính đến hết Task 5)](#5-2-lich-su-git-commits-tinh-den-het-task-5)
-  - [5.3. Nhật ký AI & Các hạng mục tiếp theo (Task 6–10)](#5-3-nhat-ky-ai-cac-hang-muc-tiep-theo-task-6-10)
+- [**5. XÂY DỰNG AGENT SKILL (TASK 6)**](#5-xay-dung-agent-skill-task-6)
+  - [5.1. Cấu trúc Agent Skill (`.agents/skills/eshop-playwright-automation/`)](#5-1-cau-truc-agent-skill-agents-skills-eshop-playwright-automation)
+  - [5.2. Kiểm chứng Skill trên `FR-04` và `FR-10`](#5-2-kiem-chung-skill-tren-fr-04-va-fr-10)
+- [**6. TỔNG HỢP KẾT QUẢ CHẠY SUITE, GIT LOG & PHỤ LỤC**](#6-tong-hop-ket-qua-chay-suite-git-log-phu-luc)
+  - [6.1. Tổng hợp thực thi đa trình duyệt (Unified Run)](#6-1-tong-hop-thuc-thi-da-trinh-duyet-unified-run)
+  - [6.2. Lịch sử Git Commits (Tính đến hết Task 6)](#6-2-lich-su-git-commits-tinh-den-het-task-6)
+  - [6.3. Nhật ký AI & Các hạng mục tiếp theo (Task 7–10)](#6-3-nhat-ky-ai-cac-hang-muc-tiep-theo-task-7-10)
 
 <div style="page-break-after: always; break-after: page;"></div>

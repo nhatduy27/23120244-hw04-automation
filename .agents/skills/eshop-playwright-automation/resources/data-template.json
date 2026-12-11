@@ -1,0 +1,44 @@
+{
+  "feature": "FR-XX: Feature Name",
+  "specReference": "docs/hw04_automation_testing.md (FR-XX)",
+  "testCases": [
+    {
+      "id": "FRXX-TC01",
+      "title": "Describe positive scenario concisely",
+      "category": "positive",
+      "executionMode": "ui_create_and_verify",
+      "input": {
+        "field": "value"
+      },
+      "expected": {
+        "httpStatus": 200,
+        "persistedInUi": true
+      }
+    },
+    {
+      "id": "FRXX-TC02",
+      "title": "Describe negative validation scenario concisely",
+      "category": "negative",
+      "executionMode": "ui_validation_error",
+      "input": {
+        "field": "invalid_value"
+      },
+      "expected": {
+        "httpStatus": 400,
+        "alertContains": "Lỗi"
+      }
+    },
+    {
+      "id": "FRXX-TC03",
+      "title": "Describe boundary or security edge scenario concisely",
+      "category": "edge",
+      "executionMode": "api_access_control",
+      "input": {
+        "field": "boundary_value"
+      },
+      "expected": {
+        "httpStatus": 403
+      }
+    }
+  ]
+}

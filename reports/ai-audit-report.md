@@ -70,3 +70,11 @@ I use AI tools for the following tasks,
 - **AI Output:**
   > Hoàn thiện `tests/fr10-order-state.spec.js` phủ toàn bộ 14/14 test cases từ `data/fr10-order-state.json` và chạy kiểm chứng đa trình duyệt cho cả `FR-04` và `FR-10`.
 
+### Interaction #9 — Task 6: Đóng gói kinh nghiệm FR-04 & FR-10 thành Agent Skill
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-11T15:26:00+07:00
+- **Prompt:**
+  > Đọc chuẩn tạo skill của Antigravity (`agy-customizations`) và đóng gói quy trình tự động hóa Playwright cho EShop thành Agent Skill tại `.agents/skills/eshop-playwright-automation/` gồm: `SKILL.md` (5 bước từ phân tích spec/JSX, sinh JSON ≥ 12 TC, sinh POM/spec chống deadlock dialog & không dùng `waitForTimeout`, chạy 3 trình duyệt với HTML report `Run by: 23120244`, tự review), `references/`, `resources/`, và script kiểm tra chất lượng `scripts/validate_skill_outputs.js`.
+- **AI Output:**
+  > Đã tạo hoàn chỉnh bộ Agent Skill tại `.agents/skills/eshop-playwright-automation/`, kiểm chứng `validate_skill_outputs.js` đạt `[PASS]` trên cả `FR-04` và `FR-10`, cập nhật báo cáo `reports/sections/05-agent-skill.md` và export lại PDF.
+
