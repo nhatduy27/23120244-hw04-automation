@@ -44,37 +44,39 @@ Lớp: CQ2023/31 — Học kỳ I, Năm học 2026–2027
 <td style="vertical-align: middle; padding: 10px 25px;">
 <div style="margin-bottom: 18px;">
 <p style="margin: 0 0 8px 0; font-size: 13.5pt; font-weight: 700; color: #4b5563; text-transform: uppercase; letter-spacing: 1.5px;">
-BÁO CÁO BÀI TẬP CÁ NHÂN
+BÁO CÁO BÀI TẬP CÁ NHÂN (HW04-AI)
 </p>
 <div style="border-top: 2px solid #0969da; border-bottom: 2px solid #0969da; padding: 18px 12px; margin: 8px auto; width: 96%; background-color: #f8fafc;">
-<h1 style="margin: 0; font-size: 26pt; font-weight: 900; color: #0969da; text-transform: uppercase; line-height: 1.25; border: none; padding: 0; letter-spacing: 1.2px;">
-HW05: PERFORMANCE TESTING
+<h1 style="margin: 0; font-size: 24pt; font-weight: 900; color: #0969da; text-transform: uppercase; line-height: 1.25; border: none; padding: 0; letter-spacing: 1.2px;">
+HW04: AI AUTOMATION TESTING
 </h1>
 </div>
 <p style="margin: 8px 0 0 0; font-size: 11.5pt; color: #475569;">
-Hệ thống thực nghiệm: <strong>eShop SUT</strong> (https://github.com/ttbhanh/eshop-sut)
+Hệ thống kiểm thử: <strong>eShop SUT</strong> (https://github.com/ttbhanh/eshop-sut)
 </p>
 </div>
-<div style="text-align: left; margin: 18px auto 0 auto; width: 94%; font-size: 11.5pt; line-height: 1.8;">
-<table style="width: 100%; border: none !important; margin: 0; font-size: 11.5pt;">
+<div style="text-align: left; margin: 18px auto 0 auto; width: 94%; font-size: 11pt; line-height: 1.75;">
+<table style="width: 100%; border: none !important; margin: 0; font-size: 11pt;">
 <tr style="background: none;">
 <td style="width: 50%; vertical-align: top; border: none !important; padding: 2px 8px;">
-<p style="margin: 0 0 6px 0; font-weight: 700; color: #0969da; text-transform: uppercase; font-size: 12pt; border-bottom: 2px solid #0969da; padding-bottom: 3px;">
+<p style="margin: 0 0 6px 0; font-weight: 700; color: #0969da; text-transform: uppercase; font-size: 11.5pt; border-bottom: 2px solid #0969da; padding-bottom: 3px;">
 GIẢNG VIÊN HƯỚNG DẪN:
 </p>
+<p style="margin: 3px 0; color: #1f2328;">• <strong>TS. Lâm Quang Vũ</strong></p>
+<p style="margin: 3px 0; color: #1f2328;">• <strong>TS. Trần Duy Hoàng</strong></p>
 <p style="margin: 3px 0; color: #1f2328;">• <strong>ThS. Trần Thị Bích Hạnh</strong></p>
 <p style="margin: 3px 0; color: #1f2328;">• <strong>ThS. Trương Phước Lộc</strong></p>
-<p style="margin: 3px 0; color: #1f2328;">• <strong>ThS. Hồ Tuấn Thanh</strong></p>
+<p style="margin: 3px 0; color: #1f2328;">• <strong>ThS. Hồ Tuấn Thành</strong></p>
 </td>
 <td style="width: 4%; border: none !important;"></td>
 <td style="width: 46%; vertical-align: top; border: none !important; padding: 2px 8px;">
-<p style="margin: 0 0 6px 0; font-weight: 700; color: #0969da; text-transform: uppercase; font-size: 12pt; border-bottom: 2px solid #0969da; padding-bottom: 3px;">
+<p style="margin: 0 0 6px 0; font-weight: 700; color: #0969da; text-transform: uppercase; font-size: 11.5pt; border-bottom: 2px solid #0969da; padding-bottom: 3px;">
 SINH VIÊN THỰC HIỆN:
 </p>
 <p style="margin: 3px 0; color: #1f2328;">Họ và tên: <strong>Nguyễn Nhật Duy</strong></p>
 <p style="margin: 3px 0; color: #1f2328;">Mã số sinh viên: <strong>23120244</strong></p>
-<p style="margin: 3px 0; color: #1f2328;">Vai trò: <strong>Thành viên M3</strong></p>
-<p style="margin: 3px 0; color: #1f2328;">Video Demo: <a href="https://youtu.be/UXQxkMiGiW8" style="color: #0969da; font-weight: 600;">https://youtu.be/UXQxkMiGiW8</a></p>
+<p style="margin: 3px 0; color: #1f2328;">Phạm vi hiện tại: <strong>Task 1 – Task 5 (FR-04, FR-10)</strong></p>
+<p style="margin: 3px 0; color: #1f2328;">GitHub Repo: <a href="https://github.com/nhatduy27/23120244-hw04-automation" style="color: #0969da; font-weight: 600;">23120244-hw04-automation</a></p>
 </td>
 </tr>
 </table>
@@ -85,7 +87,7 @@ SINH VIÊN THỰC HIỆN:
 <td style="vertical-align: bottom; padding: 8px 25px 22px 25px;">
 <div style="width: 120px; height: 1.5px; background-color: #94a3b8; margin: 6px auto;"></div>
 <p style="margin: 0; font-size: 11pt; font-weight: 700; color: #374151; text-transform: uppercase; letter-spacing: 0.8px;">
-THÀNH PHỐ HỒ CHÍ MINH — THÁNG 11 NĂM 2026
+THÀNH PHỐ HỒ CHÍ MINH — THÁNG 12 NĂM 2026
 </p>
 </td>
 </tr>

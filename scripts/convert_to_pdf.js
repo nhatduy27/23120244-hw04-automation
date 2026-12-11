@@ -311,7 +311,7 @@ function convertMdToPdf(inputFile, outputFile) {
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>HW03 – GUI & Usability Testing Report</title>
+<title>HW04 – AI Automation Testing Report (23120244)</title>
 <style>
 ${cssStyle}
 </style>
