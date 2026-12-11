@@ -12,14 +12,20 @@ class AdminOrdersPage {
     await this.page.evaluate((jwt) => {
       localStorage.setItem('adminToken', jwt);
     }, adminToken);
+    const ordersLoaded = this.page.waitForResponse(
+      (res) => res.url().includes('/api/admin/orders') && res.status() === 200
+    );
     await this.page.reload();
+    await ordersLoaded;
     await this.ordersNavTab.click();
     await this.ordersHeading.waitFor({ state: 'visible' });
   }
 
   getOrderRow(orderId) {
-    // Initial AI draft: substring match `#${orderId}`
-    return this.page.locator('tbody tr', { hasText: `#${orderId}` });
+    const exactIdPattern = new RegExp(`^#${orderId}$`);
+    return this.page.locator('tbody tr').filter({
+      has: this.page.locator('td').first().filter({ hasText: exactIdPattern }),
+    });
   }
 
   getStatusBadge(orderId) {
@@ -27,7 +33,7 @@ class AdminOrdersPage {
   }
 
   getActionButton(orderId, label) {
-    return this.getOrderRow(orderId).getByRole('button', { name: label });
+    return this.getOrderRow(orderId).getByRole('button', { name: label, exact: true });
   }
 
   getAllActionButtons(orderId) {
@@ -35,8 +41,17 @@ class AdminOrdersPage {
   }
 
   async clickAction(orderId, label) {
+    const updatePromise = this.page.waitForResponse(
+      (res) =>
+        res.url().includes(`/api/admin/orders/${orderId}/status`) &&
+        res.request().method() === 'PUT'
+    );
+    const refreshPromise = this.page.waitForResponse(
+      (res) => res.url().includes('/api/admin/orders') && res.status() === 200
+    );
+
     await this.getActionButton(orderId, label).click();
-    await this.page.waitForTimeout(400);
+    await Promise.all([updatePromise, refreshPromise]);
   }
 }
 

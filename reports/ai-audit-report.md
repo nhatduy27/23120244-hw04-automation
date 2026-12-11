@@ -54,3 +54,11 @@ I use AI tools for the following tasks,
 - **AI Output:**
   > Đã mở rộng `utils/apiHelper.js`, tạo `pages/UserOrdersPage.js`, `pages/AdminOrdersPage.js` và `tests/fr10-order-state.spec.js` bản khởi tạo (dùng `hasText: '#${orderId}'`, `waitForTimeout(400)` sau click/cancel, chưa dùng regex exact match cho ID đơn hàng và chưa bao gồm `FR10-TC13`, `FR10-TC14`).
 
+### Interaction #7 — Task 5 (Bước 2 - Human Review & Fix): Khắc phục xung đột ID đơn hàng, race condition & soft assertions cho FR-10
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-11T13:28:00+07:00
+- **Prompt:**
+  > Rà soát bản script FR-10 ban đầu: (1) `hasText: '#${orderId}'` dễ trùng `#1` với `#10/#11` khi chạy nhiều browser liên tiếp; (2) thay `waitForTimeout(400)` bằng `waitForResponse` kết hợp `waitForEvent('dialog').then(...)` để đồng bộ API & bảng dữ liệu; (3) bổ sung kiểm tra đồng bộ trạng thái giữa User Profile & Admin UI, CSS badge class, URL, và dùng `expect.soft()` ở `FR10-TC07`, `FR10-TC08` để kiểm chứng cả UI lẫn Backend API.
+- **AI Output:**
+  > Cập nhật `pages/UserOrdersPage.js`, `pages/AdminOrdersPage.js` (regex exact match `^#${orderId}$` trên cột ID đầu tiên, đồng bộ `waitForResponse` cho PUT + GET refresh), và `tests/fr10-order-state.spec.js` với kiểm tra chéo UI User–Admin và `expect.soft()`.
+
