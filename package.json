@@ -1,0 +1,15 @@
+{
+  "name": "23120244-hw04-automation",
+  "version": "1.0.0",
+  "description": "HW04 AI Automation Testing for EShop SUT (MSSV: 23120244)",
+  "scripts": {
+    "test": "node scripts/run_tests.js",
+    "test:fr04": "node scripts/run_tests.js tests/fr04-profile.spec.js",
+    "test:fr10": "node scripts/run_tests.js tests/fr10-order-state.spec.js",
+    "test:smoke": "node scripts/run_tests.js tests/smoke.spec.js",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}
