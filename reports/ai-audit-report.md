@@ -46,3 +46,11 @@ I use AI tools for the following tasks,
 - **AI Output:**
   > Sửa `pages/ProfilePage.js` giải quyết triệt để deadlock synchronous `window.alert()`, mở rộng `tests/fr04-profile.spec.js` phủ toàn bộ 15/15 test cases trong `data/fr04-profile.json`, và chạy kiểm chứng trên cả 3 trình duyệt (`chromium`, `firefox`, `webkit`).
 
+### Interaction #6 — Task 5 (Bước 1): Sinh API Helper, POMs & Script ban đầu cho FR-10
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-11T13:20:00+07:00
+- **Prompt:**
+  > Phân tích State Machine FR-10 trong `Profile.jsx`, `frontend-admin/src/App.jsx` và `backend/server.js`. Bổ sung các helper API tạo đơn hàng và chuyển trạng thái vào `utils/apiHelper.js`, tạo 2 Page Objects `pages/UserOrdersPage.js` và `pages/AdminOrdersPage.js`, cùng bản script đầu tiên `tests/fr10-order-state.spec.js` đọc dữ liệu từ `data/fr10-order-state.json` cho 12 test cases đầu.
+- **AI Output:**
+  > Đã mở rộng `utils/apiHelper.js`, tạo `pages/UserOrdersPage.js`, `pages/AdminOrdersPage.js` và `tests/fr10-order-state.spec.js` bản khởi tạo (dùng `hasText: '#${orderId}'`, `waitForTimeout(400)` sau click/cancel, chưa dùng regex exact match cho ID đơn hàng và chưa bao gồm `FR10-TC13`, `FR10-TC14`).
+
