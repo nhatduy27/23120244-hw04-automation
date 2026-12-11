@@ -1,0 +1,269 @@
+{
+  "feature": "FR-10: Order State Machine",
+  "specReference": "docs/hw04_automation_testing.md (FR-10, FR-11, FR-18, SEC-03)",
+  "statusMetadata": {
+    "pending": {
+      "label": "Chờ xác nhận",
+      "badgeClass": "bg-yellow-100"
+    },
+    "confirmed": {
+      "label": "Đã xác nhận",
+      "badgeClass": "bg-indigo-100"
+    },
+    "shipping": {
+      "label": "Đang giao",
+      "badgeClass": "bg-blue-100"
+    },
+    "delivered": {
+      "label": "Đã giao",
+      "badgeClass": "bg-green-100"
+    },
+    "canceled": {
+      "label": "Đã hủy",
+      "badgeClass": "bg-red-100"
+    }
+  },
+  "testCases": [
+    {
+      "id": "FR10-TC01",
+      "title": "New order starts in pending state and renders correctly in User and Admin views",
+      "category": "positive",
+      "executionMode": "ui_initial_state",
+      "orderInput": {
+        "total_amount": 350000,
+        "shipping_address": "123 Lê Lợi, Q1, TP.HCM"
+      },
+      "expected": {
+        "status": "pending",
+        "label": "Chờ xác nhận",
+        "badgeClass": "bg-yellow-100",
+        "userCanCancel": true,
+        "adminActions": ["Xác nhận", "Hủy"]
+      }
+    },
+    {
+      "id": "FR10-TC02",
+      "title": "Complete valid forward lifecycle pending -> confirmed -> shipping -> delivered via Admin UI",
+      "category": "positive",
+      "executionMode": "ui_full_happy_path",
+      "orderInput": {
+        "total_amount": 500000,
+        "shipping_address": "456 Nguyễn Huệ, Q1, TP.HCM"
+      },
+      "steps": [
+        { "action": "Xác nhận", "expectedStatus": "confirmed", "expectedLabel": "Đã xác nhận", "expectedClass": "bg-indigo-100" },
+        { "action": "Giao hàng", "expectedStatus": "shipping", "expectedLabel": "Đang giao", "expectedClass": "bg-blue-100" },
+        { "action": "Hoàn thành", "expectedStatus": "delivered", "expectedLabel": "Đã giao", "expectedClass": "bg-green-100" }
+      ],
+      "expected": {
+        "finalAdminButtonsCount": 0,
+        "userCancelVisible": false
+      }
+    },
+    {
+      "id": "FR10-TC03",
+      "title": "User cancels a pending order via Profile UI",
+      "category": "positive",
+      "executionMode": "ui_user_cancel",
+      "initialStatus": "pending",
+      "orderInput": {
+        "total_amount": 250000,
+        "shipping_address": "789 Trần Hưng Đạo, Q5, TP.HCM"
+      },
+      "expected": {
+        "alertMessage": "Hủy đơn thành công!",
+        "finalStatus": "canceled",
+        "finalLabel": "Đã hủy",
+        "finalBadgeClass": "bg-red-100",
+        "userCancelVisibleAfter": false
+      }
+    },
+    {
+      "id": "FR10-TC04",
+      "title": "User cancels a confirmed order via Profile UI",
+      "category": "positive",
+      "executionMode": "ui_user_cancel",
+      "initialStatus": "confirmed",
+      "orderInput": {
+        "total_amount": 420000,
+        "shipping_address": "15 Hai Bà Trưng, Q1, TP.HCM"
+      },
+      "expected": {
+        "alertMessage": "Hủy đơn thành công!",
+        "finalStatus": "canceled",
+        "finalLabel": "Đã hủy",
+        "finalBadgeClass": "bg-red-100",
+        "userCancelVisibleAfter": false
+      }
+    },
+    {
+      "id": "FR10-TC05",
+      "title": "Admin cancels a pending order via Admin Orders UI",
+      "category": "positive",
+      "executionMode": "ui_admin_cancel",
+      "initialStatus": "pending",
+      "orderInput": {
+        "total_amount": 600000,
+        "shipping_address": "22 Điện Biên Phủ, Q3, TP.HCM"
+      },
+      "expected": {
+        "finalStatus": "canceled",
+        "finalLabel": "Đã hủy",
+        "userSeesLabel": "Đã hủy"
+      }
+    },
+    {
+      "id": "FR10-TC06",
+      "title": "Admin cancels a confirmed order via Admin Orders UI",
+      "category": "positive",
+      "executionMode": "ui_admin_cancel",
+      "initialStatus": "confirmed",
+      "orderInput": {
+        "total_amount": 750000,
+        "shipping_address": "88 Võ Văn Tần, Q3, TP.HCM"
+      },
+      "expected": {
+        "finalStatus": "canceled",
+        "finalLabel": "Đã hủy",
+        "userSeesLabel": "Đã hủy"
+      }
+    },
+    {
+      "id": "FR10-TC07",
+      "title": "User is forbidden from canceling an order in shipping state (UI & API)",
+      "category": "negative",
+      "executionMode": "ui_and_api_user_cancel_shipping",
+      "initialStatus": "shipping",
+      "orderInput": {
+        "total_amount": 800000,
+        "shipping_address": "227 Nguyễn Văn Cừ, Q5, TP.HCM"
+      },
+      "expected": {
+        "userCancelVisible": false,
+        "apiCancelStatus": 400,
+        "statusMustRemain": "shipping"
+      }
+    },
+    {
+      "id": "FR10-TC08",
+      "title": "Final state canceled cannot transition to delivered (Admin UI & API)",
+      "category": "negative",
+      "executionMode": "ui_and_api_canceled_to_delivered",
+      "initialStatus": "canceled",
+      "orderInput": {
+        "total_amount": 900000,
+        "shipping_address": "10 Lý Tự Trọng, Q1, TP.HCM"
+      },
+      "expected": {
+        "adminDeliverButtonCount": 0,
+        "apiTransitionStatus": 400,
+        "statusMustRemain": "canceled"
+      }
+    },
+    {
+      "id": "FR10-TC09",
+      "title": "Final state delivered forbids all Admin transitions and User cancellation",
+      "category": "negative",
+      "executionMode": "api_and_ui_final_delivered",
+      "initialStatus": "delivered",
+      "orderInput": {
+        "total_amount": 1200000,
+        "shipping_address": "33 Pasteur, Q1, TP.HCM"
+      },
+      "invalidTargets": ["pending", "confirmed", "shipping", "canceled"],
+      "expected": {
+        "adminButtonsCount": 0,
+        "userCancelVisible": false,
+        "apiErrorStatus": 400,
+        "statusMustRemain": "delivered"
+      }
+    },
+    {
+      "id": "FR10-TC10",
+      "title": "Final state canceled forbids transitions to pending, confirmed, shipping and user re-cancel",
+      "category": "negative",
+      "executionMode": "api_final_canceled_others",
+      "initialStatus": "canceled",
+      "orderInput": {
+        "total_amount": 320000,
+        "shipping_address": "77 Cộng Hòa, Tân Bình, TP.HCM"
+      },
+      "invalidTargets": ["pending", "confirmed", "shipping"],
+      "expected": {
+        "apiErrorStatus": 400,
+        "apiCancelStatus": 400,
+        "statusMustRemain": "canceled"
+      }
+    },
+    {
+      "id": "FR10-TC11",
+      "title": "Reject skipping intermediate states (pending->shipping, pending->delivered, confirmed->delivered)",
+      "category": "negative",
+      "executionMode": "api_skip_transitions",
+      "orderInput": {
+        "total_amount": 450000,
+        "shipping_address": "50 Phan Xích Long, Phú Nhuận, TP.HCM"
+      },
+      "transitions": [
+        { "from": "pending", "to": "shipping" },
+        { "from": "pending", "to": "delivered" },
+        { "from": "confirmed", "to": "delivered" }
+      ],
+      "expected": {
+        "apiErrorStatus": 400,
+        "errorContains": "Invalid state transition"
+      }
+    },
+    {
+      "id": "FR10-TC12",
+      "title": "Reject backward state transitions (confirmed->pending, shipping->confirmed, shipping->pending)",
+      "category": "negative",
+      "executionMode": "api_backward_transitions",
+      "orderInput": {
+        "total_amount": 550000,
+        "shipping_address": "120 Hoàng Văn Thụ, Phú Nhuận, TP.HCM"
+      },
+      "transitions": [
+        { "from": "confirmed", "to": "pending" },
+        { "from": "shipping", "to": "confirmed" },
+        { "from": "shipping", "to": "pending" }
+      ],
+      "expected": {
+        "apiErrorStatus": 400,
+        "errorContains": "Invalid state transition"
+      }
+    },
+    {
+      "id": "FR10-TC13",
+      "title": "Reject unknown target status value and non-existent order ID (edge cases)",
+      "category": "edge",
+      "executionMode": "api_edge_inputs",
+      "orderInput": {
+        "total_amount": 180000,
+        "shipping_address": "9 Trường Sơn, Tân Bình, TP.HCM"
+      },
+      "invalidStatusValue": "refunded",
+      "nonExistentOrderId": 999999,
+      "expected": {
+        "invalidStatusCode": 400,
+        "notFoundStatusCode": 404,
+        "notFoundError": "Order not found"
+      }
+    },
+    {
+      "id": "FR10-TC14",
+      "title": "Enforce order ownership on user cancel and admin role on status update API",
+      "category": "negative",
+      "executionMode": "api_access_control",
+      "orderInput": {
+        "total_amount": 290000,
+        "shipping_address": "11 Sư Vạn Hạnh, Q10, TP.HCM"
+      },
+      "expected": {
+        "crossUserCancelStatus": 404,
+        "nonAdminUpdateStatus": 403,
+        "statusMustRemain": "pending"
+      }
+    }
+  ]
+}

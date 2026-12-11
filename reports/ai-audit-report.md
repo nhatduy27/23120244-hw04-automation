@@ -14,3 +14,19 @@ I use AI tools for the following tasks,
 - **AI Output:**
   > Sinh cấu trúc thư mục `tests/`, `pages/`, `data/`, `utils/`, file `.gitignore` (loại trừ `node_modules/`, `eshop-sut/`, `test-results/` để tránh xung đột nested `.git`), `package.json`, `playwright.config.js` với 3 projects (`chromium`, `firefox`, `webkit`), `webServer` cho 3 dịch vụ `eshop-sut`, reporter `html` có `title` chứa `"Run by: 23120244"` + ISO timestamp, và smoke test `tests/smoke.spec.js` xác minh cả 3 cổng hoạt động trên cả 3 trình duyệt.
 
+### Interaction #2 — Task 3: Thiết kế Test Cases & Tách Test Data JSON cho FR-04 và FR-10
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-11T12:56:00+07:00
+- **Prompt:**
+  > Dựa trên đặc tả `docs/hw04_automation_testing.md` (FR-04, FR-10, SEC-03, SEC-04, SEC-06) và mã nguồn SUT, hãy thiết kế >= 12 test cases (Positive, Negative, Edge) cho mỗi feature FR-04 và FR-10, lưu hoàn toàn dữ liệu vào `data/fr04-profile.json` và `data/fr10-order-state.json`, và xác định >= 3 assertion patterns riêng biệt cho từng feature.
+- **AI Output:**
+  > Đã tạo `data/fr04-profile.json` (15 test cases: xem/cập nhật hồ sơ, biên SĐT 10-11 số đầu 0, từ chối SĐT 9/12 số hoặc không bắt đầu bằng 0 hoặc có chữ, email disabled, tên rỗng/khoảng trắng, tài khoản mặc định `test@eshop.com`, chưa đăng nhập, leo thang đặc quyền `role=admin`, và kiểm tra thoát chuỗi XSS ở Header) cùng `data/fr10-order-state.json` (14 test cases: trạng thái khởi tạo `pending`, luồng đầy đủ `pending->confirmed->shipping->delivered`, user/admin hủy ở `pending`/`confirmed`, chặn user hủy ở `shipping`, chặn chuyển từ final states `delivered`/`canceled`, chặn nhảy cóc/đi lùi trạng thái, trạng thái không hợp lệ/orderId không tồn tại, kiểm soát quyền sở hữu & quyền admin).
+
+### Interaction #3 — Task 4 (Bước 1): Sinh POM & Script ban đầu cho FR-04
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-11T13:00:00+07:00
+- **Prompt:**
+  > Phân tích `eshop-sut/frontend-web/src/pages/Profile.jsx` và dữ liệu `data/fr04-profile.json`. Tạo helper `utils/apiHelper.js`, Page Object `pages/ProfilePage.js`, và file test ban đầu `tests/fr04-profile.spec.js` đọc dữ liệu từ JSON cho 12 test cases đầu (`FR04-TC01` đến `FR04-TC12`).
+- **AI Output:**
+  > Sinh `utils/apiHelper.js`, bản POM đầu tiên `pages/ProfilePage.js` (dùng `getByLabel(...)` và `page.once('dialog')` kèm `waitForTimeout(300)`), và `tests/fr04-profile.spec.js` bản khởi tạo chưa bổ sung reset tài khoản mặc định, chưa kiểm tra DB persistence sau reload, và chưa có các test bảo mật `FR04-TC13`–`FR04-TC15`.
+

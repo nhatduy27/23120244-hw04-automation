@@ -1,0 +1,246 @@
+{
+  "feature": "FR-04: Personal Profile Management",
+  "specReference": "docs/hw04_automation_testing.md (FR-04, SEC-04, SEC-06)",
+  "testCases": [
+    {
+      "id": "FR04-TC01",
+      "title": "Display logged-in user profile with disabled email field and enabled submit button",
+      "category": "positive",
+      "executionMode": "ui_view",
+      "userStrategy": "fresh_user",
+      "expected": {
+        "emailDisabled": true,
+        "submitEnabled": true,
+        "heading": "Hồ sơ của bạn"
+      }
+    },
+    {
+      "id": "FR04-TC02",
+      "title": "Update full profile with valid 10-digit phone starting with 0",
+      "category": "positive",
+      "executionMode": "ui_update",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "Nguyễn Văn An",
+        "phone": "0912345678",
+        "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": true,
+        "alertMessage": "Cập nhật thành công!",
+        "persistedInDb": true
+      }
+    },
+    {
+      "id": "FR04-TC03",
+      "title": "Update profile with valid 11-digit phone starting with 0 (upper boundary)",
+      "category": "edge",
+      "executionMode": "ui_update",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "Trần Thị Bình",
+        "phone": "02812345678",
+        "shipping_address": "456 Nguyễn Huệ, Quận 1, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": true,
+        "alertMessage": "Cập nhật thành công!",
+        "persistedInDb": true
+      }
+    },
+    {
+      "id": "FR04-TC04",
+      "title": "Email cannot be edited via UI and remains unchanged in backend",
+      "category": "positive",
+      "executionMode": "ui_email_immutable",
+      "userStrategy": "fresh_user",
+      "input": {
+        "attemptedEmail": "hacked@eshop.com"
+      },
+      "expected": {
+        "emailDisabled": true,
+        "emailImmutable": true
+      }
+    },
+    {
+      "id": "FR04-TC05",
+      "title": "Reject 9-digit phone starting with 0 (below minimum length)",
+      "category": "negative",
+      "executionMode": "ui_update",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "Lê Minh Châu",
+        "phone": "091234567",
+        "shipping_address": "789 Cách Mạng Tháng 8, Quận 3, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": false,
+        "alertContains": "Số điện thoại không hợp lệ",
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR04-TC06",
+      "title": "Reject 12-digit phone starting with 0 (above maximum length)",
+      "category": "negative",
+      "executionMode": "ui_update",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "Phạm Quốc Dũng",
+        "phone": "091234567890",
+        "shipping_address": "12 Hai Bà Trưng, Quận 1, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": false,
+        "alertContains": "Số điện thoại không hợp lệ",
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR04-TC07",
+      "title": "Reject 10-digit phone not starting with 0 (prefix violation)",
+      "category": "negative",
+      "executionMode": "ui_update",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "Hoàng Gia Bảo",
+        "phone": "9123456789",
+        "shipping_address": "99 Trần Hưng Đạo, Quận 5, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": false,
+        "alertContains": "Số điện thoại không hợp lệ",
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR04-TC08",
+      "title": "Reject 9-digit phone not starting with 0 (both prefix and length invalid)",
+      "category": "negative",
+      "executionMode": "ui_update",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "Đặng Thảo Vy",
+        "phone": "912345678",
+        "shipping_address": "10 Võ Văn Tần, Quận 3, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": false,
+        "alertContains": "Số điện thoại không hợp lệ",
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR04-TC09",
+      "title": "Reject phone number containing alphabetic characters",
+      "category": "negative",
+      "executionMode": "ui_update",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "Vũ Ngọc Lan",
+        "phone": "0912abc678",
+        "shipping_address": "55 Pasteur, Quận 1, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": false,
+        "alertContains": "Số điện thoại không hợp lệ",
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR04-TC10",
+      "title": "Block profile update when required Name field is empty",
+      "category": "negative",
+      "executionMode": "ui_empty_name",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "",
+        "phone": "0912345678",
+        "shipping_address": "22 Điện Biên Phủ, Bình Thạnh, TP.HCM"
+      },
+      "expected": {
+        "nameRequired": true,
+        "valueMissing": true,
+        "dialogTriggered": false,
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR04-TC11",
+      "title": "Reject whitespace-only Name during profile update",
+      "category": "edge",
+      "executionMode": "ui_whitespace_name",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "   ",
+        "phone": "912345678",
+        "shipping_address": "88 Nguyễn Thị Minh Khai, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": false,
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR04-TC12",
+      "title": "Update default account profile (test@eshop.com) with multiline address and restore afterwards",
+      "category": "edge",
+      "executionMode": "ui_default_user_update",
+      "userStrategy": "default_user",
+      "input": {
+        "name": "Test User Updated",
+        "phone": "0987654321",
+        "shipping_address": "Tầng 5, Tòa nhà EShop\n227 Nguyễn Văn Cừ, Quận 5, TP.HCM"
+      },
+      "expected": {
+        "shouldSucceed": true,
+        "alertMessage": "Cập nhật thành công!",
+        "persistedInDb": true
+      }
+    },
+    {
+      "id": "FR04-TC13",
+      "title": "Deny access to profile page and profile APIs when unauthenticated",
+      "category": "negative",
+      "executionMode": "unauthenticated",
+      "userStrategy": "none",
+      "expected": {
+        "uiPromptText": "Vui lòng đăng nhập",
+        "apiGetStatus": 401,
+        "apiPutStatus": 401
+      }
+    },
+    {
+      "id": "FR04-TC14",
+      "title": "Block privilege escalation when client sends role=admin in PUT /api/users/me (SEC-06)",
+      "category": "negative",
+      "executionMode": "api_role_escalation",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "Regular User",
+        "phone": "0912345678",
+        "shipping_address": "227 Nguyễn Văn Cừ, Q5, TP.HCM",
+        "role": "admin"
+      },
+      "expected": {
+        "expectedRole": "user"
+      }
+    },
+    {
+      "id": "FR04-TC15",
+      "title": "Escape HTML/XSS payload in user name displayed on Header and Profile (SEC-04)",
+      "category": "edge",
+      "executionMode": "ui_xss_name",
+      "userStrategy": "fresh_user",
+      "input": {
+        "name": "<img src=x onerror=\"window.__fr04XssTriggered=true\">Tester",
+        "phone": "0912345678",
+        "shipping_address": "1 Võ Thị Sáu, Q3, TP.HCM"
+      },
+      "expected": {
+        "xssExecuted": false,
+        "injectedImgCount": 0
+      }
+    }
+  ]
+}
