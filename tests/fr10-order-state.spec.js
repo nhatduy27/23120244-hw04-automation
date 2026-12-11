@@ -12,10 +12,8 @@ const {
   advanceOrderToState,
 } = require('../utils/apiHelper');
 
-const coreCases = testData.testCases.slice(0, 12);
-
-test.describe('FR-10: Order State Machine', () => {
-  for (const tc of coreCases) {
+test.describe('FR-10: Order State Machine (Run by: 23120244)', () => {
+  for (const tc of testData.testCases) {
     test(`${tc.id}: ${tc.title}`, async ({ page, request }) => {
       const userAccount = await createIsolatedUser(request, 'fr10');
       const admin = await loginAdmin(request);
@@ -175,6 +173,46 @@ test.describe('FR-10: Order State Machine', () => {
           const check = await getOrderById(request, testOrderId);
           expect(check.body.status).toBe(t.from);
         }
+        return;
+      }
+
+      if (tc.executionMode === 'api_edge_inputs') {
+        const badStatusRes = await updateOrderStatusByAdmin(
+          request,
+          admin.token,
+          orderId,
+          tc.invalidStatusValue
+        );
+        expect(badStatusRes.status).toBe(tc.expected.invalidStatusCode);
+
+        const missingRes = await updateOrderStatusByAdmin(
+          request,
+          admin.token,
+          tc.nonExistentOrderId,
+          'confirmed'
+        );
+        expect(missingRes.status).toBe(tc.expected.notFoundStatusCode);
+        expect(missingRes.body.error).toBe(tc.expected.notFoundError);
+        return;
+      }
+
+      if (tc.executionMode === 'api_access_control') {
+        const otherUser = await createIsolatedUser(request, 'fr10_other');
+        const crossCancel = await cancelOrderByUser(request, otherUser.token, orderId);
+        expect(crossCancel.status).toBe(tc.expected.crossUserCancelStatus);
+
+        const nonAdminRes = await updateOrderStatusByAdmin(
+          request,
+          userAccount.token,
+          orderId,
+          'confirmed'
+        );
+        expect
+          .soft(nonAdminRes.status, 'Regular user must be blocked from PUT /api/admin/orders/:id/status (SEC-03)')
+          .toBe(tc.expected.nonAdminUpdateStatus);
+
+        const after = await getOrderById(request, orderId);
+        expect(after.body.status).toBe(tc.expected.statusMustRemain);
       }
     });
   }

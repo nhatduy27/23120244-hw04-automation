@@ -62,3 +62,11 @@ I use AI tools for the following tasks,
 - **AI Output:**
   > Cập nhật `pages/UserOrdersPage.js`, `pages/AdminOrdersPage.js` (regex exact match `^#${orderId}$` trên cột ID đầu tiên, đồng bộ `waitForResponse` cho PUT + GET refresh), và `tests/fr10-order-state.spec.js` với kiểm tra chéo UI User–Admin và `expect.soft()`.
 
+### Interaction #8 — Task 5 (Bước 3 - Mở rộng Edge & Access-Control Cases): Hoàn thiện FR-10
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-11T13:34:00+07:00
+- **Prompt:**
+  > Bổ sung `FR10-TC13` (trạng thái không hợp lệ `"refunded"`, orderId không tồn tại `999999`) và `FR10-TC14` (kiểm soát quyền sở hữu hủy đơn giữa 2 user và kiểm tra quyền `role=admin` cho API `/api/admin/orders/:id/status` theo SEC-03) vào `tests/fr10-order-state.spec.js`, sau đó chạy kiểm chứng trên cả 3 trình duyệt (`chromium`, `firefox`, `webkit`).
+- **AI Output:**
+  > Hoàn thiện `tests/fr10-order-state.spec.js` phủ toàn bộ 14/14 test cases từ `data/fr10-order-state.json` và chạy kiểm chứng đa trình duyệt cho cả `FR-04` và `FR-10`.
+
