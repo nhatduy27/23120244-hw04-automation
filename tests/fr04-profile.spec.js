@@ -7,14 +7,28 @@ const {
   getMyProfile,
   updateMyProfile,
 } = require('../utils/apiHelper');
-const { DEFAULT_USER } = require('../utils/constants');
+const { API_BASE_URL, DEFAULT_USER } = require('../utils/constants');
 
-const coreCases = testData.testCases.slice(0, 12);
-
-test.describe('FR-04: Personal Profile Management', () => {
-  for (const tc of coreCases) {
+test.describe('FR-04: Personal Profile Management (Run by: 23120244)', () => {
+  for (const tc of testData.testCases) {
     test(`${tc.id}: ${tc.title}`, async ({ page, request }) => {
       const profilePage = new ProfilePage(page);
+
+      if (tc.executionMode === 'unauthenticated') {
+        await profilePage.gotoGuest();
+        await expect(profilePage.loginPrompt).toBeVisible();
+        await expect(profilePage.submitButton).toBeHidden();
+
+        const getRes = await request.get(`${API_BASE_URL}/api/users/me`);
+        expect(getRes.status()).toBe(tc.expected.apiGetStatus);
+
+        const putRes = await request.put(`${API_BASE_URL}/api/users/me`, {
+          data: { name: 'Guest', phone: '0912345678', shipping_address: 'HN' },
+        });
+        expect(putRes.status()).toBe(tc.expected.apiPutStatus);
+        return;
+      }
+
       let userAccount;
       let originalDefaultProfile = null;
 
@@ -29,6 +43,34 @@ test.describe('FR-04: Personal Profile Management', () => {
       }
 
       try {
+        if (tc.executionMode === 'api_role_escalation') {
+          const updateRes = await updateMyProfile(request, userAccount.token, tc.input);
+          expect([200, 400, 403]).toContain(updateRes.status);
+
+          const afterProfile = await getMyProfile(request, userAccount.token);
+          expect(afterProfile.status).toBe(200);
+          expect(afterProfile.body.role).toBe(tc.expected.expectedRole);
+
+          const relogin = await loginUser(request, userAccount.email, userAccount.password);
+          expect(relogin.status).toBe(200);
+          expect(relogin.body.user.role).toBe(tc.expected.expectedRole);
+          return;
+        }
+
+        if (tc.executionMode === 'ui_xss_name') {
+          const updateRes = await updateMyProfile(request, userAccount.token, tc.input);
+          expect(updateRes.status).toBe(200);
+
+          await profilePage.gotoWithToken(userAccount.token);
+          await expect(profilePage.headerGreeting).toBeVisible();
+
+          const injectedImgCount = await profilePage.headerGreeting.locator('img').count();
+          const xssExecuted = await page.evaluate(() => Boolean(window.__fr04XssTriggered));
+          expect(injectedImgCount).toBe(tc.expected.injectedImgCount);
+          expect(xssExecuted).toBe(tc.expected.xssExecuted);
+          return;
+        }
+
         await profilePage.gotoWithToken(userAccount.token);
         await expect(profilePage.heading).toBeVisible();
 
@@ -71,7 +113,6 @@ test.describe('FR-04: Personal Profile Management', () => {
         if (tc.expected.shouldSucceed) {
           expect(dialogMessage).toBe(tc.expected.alertMessage);
 
-          // Reload UI and verify persistence from backend
           await page.reload();
           await expect(profilePage.heading).toBeVisible();
           await expect(profilePage.nameInput).toHaveValue(tc.input.name);

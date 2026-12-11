@@ -38,3 +38,11 @@ I use AI tools for the following tasks,
 - **AI Output:**
   > Cập nhật `pages/ProfilePage.js` (scoping theo `<form>` + `div`/`placeholder`, đồng bộ `waitForEvent('dialog')`) và `tests/fr04-profile.spec.js` với kiểm chứng DB persistence và cleanup trong `finally`.
 
+### Interaction #5 — Task 4 (Bước 3 - Fix Dialog Deadlock & Thêm Edge/Security Cases): Hoàn thiện FR-04
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-11T13:12:00+07:00
+- **Prompt:**
+  > Khi chạy Commit #2 trên Chromium, 6 test cases có client-side `alert()` bị timeout 10s ở `submitButton.click()` do deadlock (`click()` không kết thúc khi `alert()` đồng bộ chưa được `accept()`, trong khi code `await dialog.accept()` nằm sau `click()`). Hãy sửa cơ chế xử lý `dialog` bằng `.then(async d => { ... await d.accept(); })` trước khi click, và bổ sung đầy đủ 3 test cases còn lại (`FR04-TC13` chưa đăng nhập, `FR04-TC14` SEC-06 `role=admin`, `FR04-TC15` SEC-04 XSS).
+- **AI Output:**
+  > Sửa `pages/ProfilePage.js` giải quyết triệt để deadlock synchronous `window.alert()`, mở rộng `tests/fr04-profile.spec.js` phủ toàn bộ 15/15 test cases trong `data/fr04-profile.json`, và chạy kiểm chứng trên cả 3 trình duyệt (`chromium`, `firefox`, `webkit`).
+

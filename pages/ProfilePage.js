@@ -50,11 +50,15 @@ class ProfilePage {
       return { dialogMessage: null, dialogTriggered };
     }
 
-    const dialogPromise = this.page.waitForEvent('dialog', { timeout: 5000 });
+    const dialogPromise = this.page
+      .waitForEvent('dialog', { timeout: 5000 })
+      .then(async (dialog) => {
+        const message = dialog.message();
+        await dialog.accept();
+        return message;
+      });
     await this.submitButton.click();
-    const dialog = await dialogPromise;
-    const dialogMessage = dialog.message();
-    await dialog.accept();
+    const dialogMessage = await dialogPromise;
     return { dialogMessage, dialogTriggered: true };
   }
 }
