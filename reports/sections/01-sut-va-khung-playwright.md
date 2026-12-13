@@ -6,7 +6,7 @@
 | :--- | :--- | :--- | :--- |
 | Pool A | `FR-04` | Quản lý hồ sơ cá nhân (`frontend-web` + API) | Đã tự động hóa & chạy 3 trình duyệt (15 TCs) |
 | Pool B | `FR-10` | Trạng thái đơn hàng – State Machine (`frontend-web` + `frontend-admin` + API) | Đã tự động hóa & chạy 3 trình duyệt (14 TCs) |
-| Pool C | `FR-17` | Quản lý Coupon CRUD (`frontend-admin` + API) | Dự kiến thực hiện ở Task 6–7 cùng Agent Skill |
+| Pool C | `FR-17` | Quản lý Coupon CRUD (`frontend-admin` + API) | Đã tự động hóa bằng Agent Skill & chạy 3 trình duyệt (15 TCs) |
 
 ### 1.2. Task 1 — Cài đặt & kiểm chứng hệ thống `eshop-sut`
 

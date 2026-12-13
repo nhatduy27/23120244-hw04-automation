@@ -5,4 +5,5 @@
 <!-- include: sections/03-automation-fr04.md -->
 <!-- include: sections/04-automation-fr10.md -->
 <!-- include: sections/05-agent-skill.md -->
-<!-- include: sections/06-tong-hop-va-audit.md -->
+<!-- include: sections/06-automation-fr17.md -->
+<!-- include: sections/07-tong-hop-va-audit.md -->
