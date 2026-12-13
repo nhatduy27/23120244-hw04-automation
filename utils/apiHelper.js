@@ -123,6 +123,29 @@ async function advanceOrderToState(request, adminToken, orderId, targetStatus) {
   }
 }
 
+async function getCoupons(request, token) {
+  const headers = token ? { Authorization: `Bearer ${token}` } : undefined;
+  const res = await request.get(`${API_BASE_URL}/api/coupons`, { headers });
+  return { status: res.status(), body: await res.json() };
+}
+
+async function createCoupon(request, token, payload) {
+  const headers = token ? { Authorization: `Bearer ${token}` } : undefined;
+  const res = await request.post(`${API_BASE_URL}/api/admin/coupons`, {
+    headers,
+    data: payload,
+  });
+  return { status: res.status(), body: await res.json() };
+}
+
+async function deleteCoupon(request, token, couponId) {
+  const headers = token ? { Authorization: `Bearer ${token}` } : undefined;
+  const res = await request.delete(`${API_BASE_URL}/api/admin/coupons/${couponId}`, {
+    headers,
+  });
+  return { status: res.status(), body: await res.json() };
+}
+
 module.exports = {
   uniqueSuffix,
   registerUser,
@@ -136,4 +159,7 @@ module.exports = {
   cancelOrderByUser,
   updateOrderStatusByAdmin,
   advanceOrderToState,
+  getCoupons,
+  createCoupon,
+  deleteCoupon,
 };

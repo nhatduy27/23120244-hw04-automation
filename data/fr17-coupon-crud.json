@@ -1,0 +1,290 @@
+{
+  "feature": "FR-17: Coupon Management (CRUD)",
+  "specReference": "docs/hw04_automation_testing.md (FR-17, FR-12, SEC-02, SEC-03)",
+  "testCases": [
+    {
+      "id": "FR17-TC01",
+      "title": "Admin creates a valid percent coupon via UI and verifies persistence",
+      "category": "positive",
+      "executionMode": "ui_create_and_verify",
+      "input": {
+        "codePrefix": "PCT",
+        "type": "percent",
+        "discount_value": 15,
+        "min_order_amount": 200000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 2
+      },
+      "expected": {
+        "httpStatus": 200,
+        "persistedInUi": true,
+        "persistedInDb": true,
+        "displayType": "Phần trăm",
+        "displayValue": "15%",
+        "displayUses": "2 lần"
+      }
+    },
+    {
+      "id": "FR17-TC02",
+      "title": "Admin creates a valid fixed-amount coupon via UI and verifies persistence",
+      "category": "positive",
+      "executionMode": "ui_create_and_verify",
+      "input": {
+        "codePrefix": "FIX",
+        "type": "fixed",
+        "discount_value": 50000,
+        "min_order_amount": 300000,
+        "expired_at": "2099-06-30",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "httpStatus": 200,
+        "persistedInUi": true,
+        "persistedInDb": true,
+        "displayType": "Cố định",
+        "displayUses": "1 lần"
+      }
+    },
+    {
+      "id": "FR17-TC03",
+      "title": "Display seeded coupons table including expired status badge for EXPIRED",
+      "category": "positive",
+      "executionMode": "ui_view_seeded",
+      "input": {
+        "expectedCodes": ["SAVE10", "BIGBUY", "VIP100", "EXPIRED"],
+        "expiredCode": "EXPIRED"
+      },
+      "expected": {
+        "tableVisible": true,
+        "heading": "Quản lý Mã Giảm Giá",
+        "expiredBadgeText": "Hết hạn",
+        "columnCount": 7
+      }
+    },
+    {
+      "id": "FR17-TC04",
+      "title": "Admin deletes an existing coupon via UI and verifies removal from table and DB",
+      "category": "positive",
+      "executionMode": "ui_delete_coupon",
+      "input": {
+        "codePrefix": "DEL",
+        "type": "fixed",
+        "discount_value": 20000,
+        "min_order_amount": 100000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "httpStatus": 200,
+        "removedFromUi": true,
+        "removedFromDb": true
+      }
+    },
+    {
+      "id": "FR17-TC05",
+      "title": "Block coupon creation in UI when required code field is empty",
+      "category": "negative",
+      "executionMode": "ui_empty_required",
+      "input": {
+        "code": "",
+        "type": "percent",
+        "discount_value": 10,
+        "min_order_amount": 100000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "codeRequired": true,
+        "valueMissing": true,
+        "apiCalled": false
+      }
+    },
+    {
+      "id": "FR17-TC06",
+      "title": "Reject creating a coupon with a duplicate code (SAVE10)",
+      "category": "negative",
+      "executionMode": "ui_duplicate_code",
+      "input": {
+        "code": "SAVE10",
+        "type": "percent",
+        "discount_value": 25,
+        "min_order_amount": 100000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "allowedStatuses": [400, 409],
+        "alertContains": "Lỗi"
+      }
+    },
+    {
+      "id": "FR17-TC07",
+      "title": "Reject coupon with discount_value equal to 0 (must be positive)",
+      "category": "negative",
+      "executionMode": "ui_validation_error",
+      "input": {
+        "codePrefix": "ZERO",
+        "type": "percent",
+        "discount_value": 0,
+        "min_order_amount": 100000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "httpStatus": 400,
+        "shouldSucceed": false,
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR17-TC08",
+      "title": "Reject coupon with negative discount_value (-10)",
+      "category": "negative",
+      "executionMode": "ui_validation_error",
+      "input": {
+        "codePrefix": "NEGV",
+        "type": "fixed",
+        "discount_value": -10,
+        "min_order_amount": 100000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "httpStatus": 400,
+        "shouldSucceed": false,
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR17-TC09",
+      "title": "Reject coupon with negative min_order_amount (-50000)",
+      "category": "negative",
+      "executionMode": "ui_validation_error",
+      "input": {
+        "codePrefix": "NEGM",
+        "type": "fixed",
+        "discount_value": 10000,
+        "min_order_amount": -50000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "httpStatus": 400,
+        "shouldSucceed": false,
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR17-TC10",
+      "title": "Reject coupon via API when max_uses_per_user is 0 (must be >= 1)",
+      "category": "negative",
+      "executionMode": "api_validation_error",
+      "input": {
+        "codePrefix": "MAX0",
+        "type": "percent",
+        "discount_value": 10,
+        "min_order_amount": 100000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 0
+      },
+      "expected": {
+        "httpStatus": 400,
+        "shouldSucceed": false,
+        "persistedInDb": false
+      }
+    },
+    {
+      "id": "FR17-TC11",
+      "title": "Accept coupon at valid lower boundaries (discount_value=1, min_order_amount=0, max_uses_per_user=1)",
+      "category": "edge",
+      "executionMode": "ui_create_and_verify",
+      "input": {
+        "codePrefix": "BND",
+        "type": "percent",
+        "discount_value": 1,
+        "min_order_amount": 0,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "httpStatus": 200,
+        "persistedInUi": true,
+        "persistedInDb": true,
+        "displayType": "Phần trăm",
+        "displayValue": "1%",
+        "displayUses": "1 lần"
+      }
+    },
+    {
+      "id": "FR17-TC12",
+      "title": "Normalize lowercase coupon code input to uppercase in UI and DB",
+      "category": "edge",
+      "executionMode": "ui_uppercase_code",
+      "input": {
+        "codePrefix": "lowcase",
+        "type": "percent",
+        "discount_value": 5,
+        "min_order_amount": 50000,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "httpStatus": 200,
+        "uppercasedInInput": true,
+        "persistedInUi": true,
+        "persistedInDb": true
+      }
+    },
+    {
+      "id": "FR17-TC13",
+      "title": "Deny unauthenticated requests to coupon list, create, and delete APIs (SEC-02)",
+      "category": "edge",
+      "executionMode": "api_unauthenticated",
+      "input": {
+        "codePrefix": "NOAUTH",
+        "type": "percent",
+        "discount_value": 10,
+        "min_order_amount": 0,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1,
+        "deleteId": 1
+      },
+      "expected": {
+        "getStatus": 401,
+        "postStatus": 401,
+        "deleteStatus": 401
+      }
+    },
+    {
+      "id": "FR17-TC14",
+      "title": "Deny non-admin user access to coupon list, create, and delete APIs (FR-12, SEC-03)",
+      "category": "edge",
+      "executionMode": "api_access_control",
+      "input": {
+        "codePrefix": "USRTRY",
+        "type": "fixed",
+        "discount_value": 50000,
+        "min_order_amount": 0,
+        "expired_at": "2099-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected": {
+        "getStatus": 403,
+        "postStatus": 403,
+        "deleteStatus": 403
+      }
+    },
+    {
+      "id": "FR17-TC15",
+      "title": "Return 404 when deleting a non-existent coupon ID via API",
+      "category": "edge",
+      "executionMode": "api_delete_nonexistent",
+      "input": {
+        "couponId": 999999
+      },
+      "expected": {
+        "httpStatus": 404
+      }
+    }
+  ]
+}
