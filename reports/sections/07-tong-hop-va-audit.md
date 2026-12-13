@@ -30,7 +30,8 @@ HTML Report: `playwright-report/index.html` — Tiêu đề xác thực: **`ESho
 
 *Tổng số commit chạm file `.spec.js`: **8 commits** (đạt chuẩn tối thiểu ≥ 8 commits theo Mục 12).*
 
-### 7.3. Nhật ký AI & Các hạng mục tiếp theo (Task 8–10)
+### 7.3. Nhật ký AI, Bug Report & Các hạng mục tiếp theo (Task 9–10)
 
 - Toàn bộ 10 tương tác AI được lưu trong `reports/ai-audit-report.md` (kèm bản PDF `reports/AI_Audit_Report.pdf`).
-- Các bước tiếp theo: **Task 8** (push GitHub + mở GitHub Issues kèm screenshot cho các bug thật `BUG-FR04-*`, `BUG-FR10-*`, `BUG-FR17-*`), **Task 9** (quay Video Demo chính ≥ 5 phút tiếng Việt + `whoami`/`hostname` hoặc face-cam + thuyết minh 1 lỗi AI đã sửa), **Task 10** (AI Critique 200–300 từ, `git_commit_log.txt`, `README.md`, đóng gói `.zip`).
+- Tổng hợp **11 lỗi thật** kèm ảnh chụp màn hình (chỉ ghi chú 1 dòng) và 11 file issue mẫu sẵn sàng đăng GitHub Issues: `reports/bug-report.md`, `reports/issues/BUG-*.md`, `reports/assets/bugs/BUG-*.png`.
+- Các bước tiếp theo: **Task 9** (quay Video Demo chính ≥ 5 phút tiếng Việt + `whoami`/`hostname` hoặc face-cam + thuyết minh 1 lỗi AI đã sửa), **Task 10** (AI Critique 200–300 từ, `git_commit_log.txt`, `README.md`, đóng gói `.zip`).

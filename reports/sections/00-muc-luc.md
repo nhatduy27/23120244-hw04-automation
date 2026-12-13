@@ -25,6 +25,6 @@
 - [**7. TỔNG HỢP KẾT QUẢ CHẠY SUITE, GIT LOG & PHỤ LỤC**](#7-tong-hop-ket-qua-chay-suite-git-log-phu-luc)
   - [7.1. Tổng hợp thực thi đa trình duyệt (Unified 9-Run Suite)](#7-1-tong-hop-thuc-thi-da-trinh-duyet-unified-9-run-suite)
   - [7.2. Lịch sử Git Commits (Tính đến hết Task 7)](#7-2-lich-su-git-commits-tinh-den-het-task-7)
-  - [7.3. Nhật ký AI & Các hạng mục tiếp theo (Task 8–10)](#7-3-nhat-ky-ai-cac-hang-muc-tiep-theo-task-8-10)
+  - [7.3. Nhật ký AI, Bug Report & Các hạng mục tiếp theo (Task 9–10)](#7-3-nhat-ky-ai-bug-report-cac-hang-muc-tiep-theo-task-9-10)
 
 <div style="page-break-after: always; break-after: page;"></div>
